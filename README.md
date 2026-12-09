@@ -6,8 +6,10 @@ This repo uses the UCI Heart Disease data (Cleveland site): https://archive.ics.
 - `data/`: the data (`processed.cleveland.data`) and its data dictionary (`heart-disease.names`)
 - `code/`: R scripts
 - `output/`: generated table and figure files
+- `report/`: empty folder where the Docker container saves the report
 - `report.Rmd`: the final report
 - `Makefile`: builds the report
+- `Dockerfile`: builds the Docker image
 
 ## How to generate the final report
 Run this in the terminal from the repo folder:
@@ -32,13 +34,29 @@ exact packages used to create the report, run this from the repo folder:
 This runs `renv::restore()` using the `renv.lock` file. After that, generate the report with:
 
     make report.html
-## Synchronizing the package repository
 
-This project uses `renv` to manage R package versions. To install the
-exact packages used to create the report, run this from the repo folder:
+## Docker
 
-    make install
+The Docker image is on DockerHub: https://hub.docker.com/r/sharifaf/heart-disease-project
 
-This runs `renv::restore()` using the `renv.lock` file. After that, generate the report with:
+### Building the image
+From the repo folder, run:
 
-    make report.html
+    docker build -t sharifaf/heart-disease-project .
+
+You can also skip building and download the image instead:
+
+    docker pull sharifaf/heart-disease-project
+
+### Running the automated version (creating the report)
+The empty `report/` folder in this repo is mounted into the container, and the compiled report is saved there. Docker Desktop must be running.
+
+Mac / Linux:
+
+    make docker-report
+
+Windows (git bash):
+
+    make docker-report-windows
+
+When it finishes, open `report/report.html`.
