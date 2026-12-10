@@ -1,17 +1,38 @@
 ---
-title: Heart Disease Summary (Cleveland data)
+title: "Heart Disease Analysis Report"
+author: "Sharifa Fatao"
+date: "`r Sys.Date()`"
 output: html_document
 ---
 
-This report summarizes the UCI Cleveland heart disease data.
+```{r set-chunk-opts, echo = FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+```
 
-## Table
+## Introduction
 
-```{r, echo = FALSE}
+This report analyzes the Heart Disease data set from the UCI Machine Learning Repository. I am using the Cleveland database, which has 303 patients and 14 variables, including age, sex, cholesterol, and maximum heart rate. The outcome variable records whether heart disease is present.
+
+My objectives are to describe the patients in the data and to compare measurements between patients with and without heart disease.
+
+## Descriptive Analysis
+
+### Table
+
+```{r table}
 knitr::kable(readRDS("output/table1.rds"),
+             col.names = c("Heart disease status", "Age (years)",
+                           "Cholesterol (mg/dl)", "Resting blood pressure (mm Hg)",
+                           "Maximum heart rate (bpm)"),
              caption = "Mean values by heart disease status")
 ```
 
-## Figure
+**Description of the table:** Patients with heart disease were older on average than patients without it (56.6 vs. 52.6 years). They also had slightly higher average cholesterol (251.5 vs. 242.6 mg/dl) and resting blood pressure (134.6 vs. 129.2 mm Hg). The largest difference was in maximum heart rate, which was about 19 bpm lower in patients with heart disease (139.3 vs. 158.4 bpm).
+
+### Graphical analysis
+
+The boxplot below shows maximum heart rate for patients with and without heart disease.
 
 ![Maximum heart rate by disease status](output/figure1.png)
+
+**Description of the figure:** Patients with heart disease had a lower median maximum heart rate (about 142 bpm) than patients without heart disease (about 161 bpm). The boxes overlap somewhat, so the groups are not completely separate, but the whole distribution for the disease group sits lower. Both groups have a few unusually low values, shown as circles below the whiskers.
